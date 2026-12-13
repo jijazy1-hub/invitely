@@ -217,7 +217,7 @@ export default function TemplatesPage() {
         <div className="flex items-start gap-3">
           <Sparkles className="mt-0.5 h-5 w-5 shrink-0 text-[#D4A843]" />
           <div>
-            <p className="font-semibold">Design your own admission card</p>
+            <p className="font-semibold">Design your own event card</p>
             <p className="text-sm text-white/70">Couple photo backgrounds, gold floral corners, script fonts, your own wording and colours.</p>
           </div>
         </div>

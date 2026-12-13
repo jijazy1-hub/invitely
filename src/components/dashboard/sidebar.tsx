@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
+import { ThemeToggle } from "@/components/theme/theme";
 
 const navItems = [
   { href: "/dashboard",   label: "Overview",   icon: LayoutDashboard },
@@ -87,6 +88,7 @@ export function Sidebar({ showAdmin = false }: { showAdmin?: boolean }) {
         <div className="flex items-center gap-3">
           {mounted ? <UserButton afterSignOutUrl="/sign-in" /> : <div className="h-8 w-8 rounded-full bg-stone-200" />}
           <span className="text-sm text-stone-500">Account</span>
+          <ThemeToggle className="ml-auto" />
         </div>
       </div>
     </nav>

@@ -1,3 +1,65 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* ───────────── Dark mode (dashboard + admin only) ─────────────
+   The app uses fixed Tailwind colours, so dark mode remaps them here.
+   `.dark` is set on <html> by src/components/theme/theme.tsx. */
+.dark { color-scheme: dark; }
+.dark body { background: #0e1210; color: #e7ebe8; }
+
+/* surfaces */
+.dark .bg-white { background-color: #171c19; }
+.dark .bg-\[\#F7F6F3\], .dark .bg-\[\#FAFAF8\] { background-color: #0e1210; }
+.dark .bg-stone-50 { background-color: #1b211e; }
+.dark .bg-stone-100 { background-color: #222925; }
+.dark .bg-stone-200 { background-color: #2c332f; }
+.dark .hover\:bg-stone-50:hover { background-color: #1f2622; }
+.dark .hover\:bg-stone-100:hover { background-color: #263029; }
+.dark .hover\:bg-stone-200:hover { background-color: #323a35; }
+
+/* borders & dividers */
+.dark .border-stone-100, .dark .divide-stone-50 > :not([hidden]) ~ :not([hidden]) { border-color: #232a26; }
+.dark .border-stone-200, .dark .border-stone-300 { border-color: #2f3732; }
+.dark .divide-stone-100 > :not([hidden]) ~ :not([hidden]) { border-color: #232a26; }
+.dark .hover\:border-stone-300:hover { border-color: #46504a; }
+
+/* text */
+.dark .text-stone-900, .dark .text-stone-800 { color: #f1f4f2; }
+.dark .text-stone-700 { color: #d7ddd9; }
+.dark .text-stone-600 { color: #b9c2bc; }
+.dark .text-stone-500 { color: #9aa59e; }
+.dark .text-stone-400 { color: #7f8b84; }
+.dark .text-stone-300 { color: #5f6b64; }
+.dark .hover\:text-stone-900:hover, .dark .hover\:text-stone-800:hover, .dark .hover\:text-stone-700:hover { color: #ffffff; }
+
+/* brand green: dark green text/borders become readable light green */
+.dark .text-\[\#0A2810\] { color: #8fd3a0; }
+.dark .border-\[\#0A2810\] { border-color: #3f8a55; }
+.dark .bg-\[\#0A2810\] { background-color: #1d4a2a; }
+.dark .bg-\[\#0f3515\], .dark .hover\:bg-\[\#0f3515\]:hover { background-color: #25603a; }
+.dark .bg-\[\#0A2810\]\/10, .dark .bg-\[\#0A2810\]\/5 { background-color: rgba(143, 211, 160, 0.12); }
+
+/* status tints */
+.dark .bg-amber-50, .dark .bg-amber-50\/50 { background-color: rgba(245, 158, 11, 0.12); }
+.dark .bg-amber-100 { background-color: rgba(245, 158, 11, 0.2); }
+.dark .border-amber-200 { border-color: rgba(245, 158, 11, 0.35); }
+.dark .text-amber-900, .dark .text-amber-800 { color: #fcd9a0; }
+.dark .text-amber-700, .dark .text-amber-600 { color: #f6bf63; }
+.dark .bg-emerald-50, .dark .bg-emerald-50\/50 { background-color: rgba(16, 185, 129, 0.12); }
+.dark .bg-emerald-100, .dark .hover\:bg-emerald-100:hover { background-color: rgba(16, 185, 129, 0.2); }
+.dark .border-emerald-200 { border-color: rgba(16, 185, 129, 0.35); }
+.dark .text-emerald-900, .dark .text-emerald-800, .dark .text-emerald-700 { color: #8de3c0; }
+.dark .text-emerald-600, .dark .text-emerald-500 { color: #4cd3a0; }
+.dark .bg-red-50, .dark .bg-red-50\/50 { background-color: rgba(239, 68, 68, 0.12); }
+.dark .bg-red-100 { background-color: rgba(239, 68, 68, 0.2); }
+.dark .border-red-100, .dark .border-red-200 { border-color: rgba(239, 68, 68, 0.35); }
+.dark .text-red-900, .dark .text-red-700 { color: #fca5a5; }
+.dark .text-red-600, .dark .text-red-500 { color: #f87171; }
+.dark .bg-blue-50 { background-color: rgba(59, 130, 246, 0.12); }
+.dark .text-blue-900 { color: #bcd4ff; }
+
+/* form controls */
+.dark input, .dark textarea, .dark select { color-scheme: dark; }
+.dark input::placeholder, .dark textarea::placeholder { color: #6c7870; }
+.dark select option { background-color: #171c19; color: #f1f4f2; }

@@ -4,6 +4,7 @@ import { auth } from "@clerk/nextjs/server";
 import { ShieldCheck } from "lucide-react";
 import { getAdminContext } from "@/lib/admin";
 import { AdminNav } from "@/components/admin/admin-nav";
+import { ThemeProvider, ThemeScript, ThemeToggle } from "@/components/theme/theme";
 
 export const dynamic = "force-dynamic";
 
@@ -16,6 +17,8 @@ export default async function AdminLayout({ children }: { children: React.ReactN
 
   return (
     <div className="min-h-screen bg-[#F7F6F3]">
+      <ThemeScript />
+      <ThemeProvider />
       <header className="border-b border-stone-200 bg-white">
         <div className="mx-auto max-w-6xl px-4 py-4 sm:px-6 space-y-3">
           <div className="flex items-center gap-2.5">
@@ -24,6 +27,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
             </div>
             <span className="font-bold text-[#0A2810] text-lg tracking-tight">Invitely Admin</span>
             {admin.email && <span className="ml-2 text-xs text-stone-400">{admin.email}</span>}
+            <ThemeToggle className="ml-auto" />
           </div>
           <AdminNav />
         </div>

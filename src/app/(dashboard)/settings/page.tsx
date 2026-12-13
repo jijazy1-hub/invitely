@@ -4,6 +4,7 @@
 import { useState, useEffect } from "react";
 import { useUser } from "@clerk/nextjs";
 import { Settings, Bell, Shield, User, Check, Loader2 } from "lucide-react";
+import { ThemeSelector } from "@/components/theme/theme";
 
 interface SettingsState {
   displayName: string;
@@ -129,6 +130,14 @@ export default function SettingsPage() {
           <p className="text-stone-500 text-sm">Manage your account preferences</p>
         </div>
       </div>
+
+      {/* Appearance */}
+      <Section
+        title="Display mode"
+        description="Choose light, dark, or follow your device setting"
+      >
+        <ThemeSelector />
+      </Section>
 
       {/* Profile */}
       <Section
