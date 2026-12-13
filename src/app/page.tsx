@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { site, whatsappLink } from "@/lib/site";
 
 const FAQ = [
@@ -49,7 +50,8 @@ export default function LandingPage() {
         .card-1 { top: 0; right: 0; transform: rotate(3deg); z-index: 1; }
         .card-2 { top: 60px; right: 40px; transform: rotate(-1deg); z-index: 2; background: #1A1A2E; }
         .card-3 { top: 140px; right: 10px; z-index: 3; }
-        .card-img { height: 140px; border-radius: 12px; margin-bottom: 1rem; display: flex; align-items: center; justify-content: center; font-size: 3rem; }
+        .card-img { height: 140px; border-radius: 12px; margin-bottom: 1rem; position: relative; overflow: hidden; }
+        .card-img img { object-fit: cover; }
         .card-tag { display: inline-block; padding: 0.25rem 0.625rem; border-radius: 100px; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 0.625rem; }
         .card-name { font-weight: 700; font-size: 1rem; margin-bottom: 0.25rem; }
         .card-meta { font-size: 0.8rem; opacity: 0.6; }
@@ -128,6 +130,24 @@ export default function LandingPage() {
         .cta-sub { color: #6B6B8A; font-size: 1.05rem; margin-bottom: 2.5rem; line-height: 1.65; }
         .cta-actions { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
 
+
+        .spotlight { padding: 2rem 2.5rem 6rem; max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1.1fr 1fr; gap: 4rem; align-items: center; }
+        .spotlight-media { position: relative; }
+        .spotlight-main { position: relative; aspect-ratio: 16 / 11; border-radius: 28px; overflow: hidden; box-shadow: 0 24px 64px rgba(26,26,46,0.14); }
+        .spotlight-main img, .step-img img, .cta-banner-bg img { object-fit: cover; }
+        .spotlight-inset { position: absolute; right: -1.5rem; bottom: -2rem; width: 48%; aspect-ratio: 4 / 3; border-radius: 20px; overflow: hidden; border: 6px solid #FAFAF8; box-shadow: 0 16px 40px rgba(26,26,46,0.18); }
+        .spotlight-list { list-style: none; display: flex; flex-direction: column; gap: 0.875rem; margin-top: 1.75rem; }
+        .spotlight-list li { display: flex; gap: 0.75rem; color: #4A4A6A; font-size: 0.95rem; line-height: 1.55; }
+        .spotlight-list li::before { content: '✓'; color: #F05537; font-weight: 700; }
+        .step-img { position: relative; aspect-ratio: 4 / 3; border-radius: 20px; overflow: hidden; margin-bottom: 1.5rem; box-shadow: 0 12px 32px rgba(26,26,46,0.1); }
+        .steps-has-img .step-num { margin-top: -2.75rem; margin-bottom: 1.25rem; }
+        .cta-banner { position: relative; max-width: 1100px; margin: 0 auto 6rem; border-radius: 32px; overflow: hidden; min-height: 420px; display: flex; align-items: center; background: #FBF1E6; }
+        .cta-banner-bg { position: absolute; inset: 0; }
+        .cta-banner-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #FBF1E6 0%, rgba(251,241,230,0.92) 34%, rgba(251,241,230,0) 62%); }
+        .cta-banner-inner { position: relative; z-index: 1; padding: 3.5rem; max-width: 520px; text-align: left; }
+        .cta-banner .cta-actions { justify-content: flex-start; }
+        .cta-banner .cta-sub { margin-bottom: 2rem; }
+
         .support { background: #fff; border-top: 1px solid #EBEBEB; padding: 5rem 2.5rem; }
         .support-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1.3fr 1fr; gap: 3.5rem; }
         .faq-item { border-bottom: 1px solid #EBEBEB; padding: 1.1rem 0; }
@@ -157,6 +177,11 @@ export default function LandingPage() {
           .hero { grid-template-columns: 1fr; gap: 3rem; }
           .card-stack { height: 300px; }
           .features-grid { grid-template-columns: 1fr 1fr; }
+          .spotlight { grid-template-columns: 1fr; gap: 3.5rem; padding: 0 1.5rem 5rem; }
+          .spotlight-inset { right: 0.75rem; bottom: -1.5rem; }
+          .cta-banner { margin: 0 1.25rem 4rem; }
+          .cta-banner-inner { padding: 2.5rem 1.75rem; max-width: 100%; }
+          .cta-banner-bg::after { background: linear-gradient(90deg, rgba(251,241,230,0.94) 30%, rgba(251,241,230,0.55)); }
           .types-grid { grid-template-columns: repeat(2, 1fr); }
           .steps { grid-template-columns: 1fr; }
           .steps::before { display: none; }
@@ -228,19 +253,19 @@ export default function LandingPage() {
         <div className="hero-visual">
           <div className="card-stack">
             <div className="event-card card-1">
-              <div className="card-img" style={{background: "linear-gradient(135deg, #FFF0EC, #FFDDD5)"}}>🎂</div>
+              <div className="card-img"><Image src="/images/birthday-celebration.webp" alt="Friends celebrating a birthday around a cake" fill sizes="300px" priority style={{objectPosition: "50% 60%"}} /></div>
               <span className="card-tag" style={{background: "#FFF0EC", color: "#F05537"}}>Birthday</span>
               <div className="card-name" style={{color: "#1A1A2E"}}>Tolu's 30th Bash</div>
               <div className="card-meta" style={{color: "#9090A8"}}>Sat, June 14 · Lagos</div>
             </div>
             <div className="event-card card-2">
-              <div className="card-img" style={{background: "linear-gradient(135deg, #1A1A2E, #2D2D4E)"}}>💍</div>
+              <div className="card-img"><Image src="/images/wedding-couple-2.webp" alt="Couple laughing at their wedding reception" fill sizes="300px" priority style={{objectPosition: "60% 40%"}} /></div>
               <span className="card-tag" style={{background: "rgba(240,85,55,0.2)", color: "#F05537"}}>Wedding</span>
               <div className="card-name" style={{color: "#fff"}}>Gabi & Esther</div>
               <div className="card-meta" style={{color: "rgba(255,255,255,0.45)"}}>Sat, Aug 2 · Abuja</div>
             </div>
             <div className="event-card card-3">
-              <div className="card-img" style={{background: "linear-gradient(135deg, #E8F5FF, #C8E8FF)"}}>🎤</div>
+              <div className="card-img"><Image src="/images/corporate-gala.webp" alt="Guests networking at a corporate event" fill sizes="300px" style={{objectPosition: "55% 45%"}} /></div>
               <span className="card-tag" style={{background: "#E8F5FF", color: "#0066CC"}}>Conference</span>
               <div className="card-name" style={{color: "#1A1A2E"}}>TechFest 2025</div>
               <div className="card-meta" style={{color: "#9090A8"}}>Fri, Sep 5 · Lagos</div>
@@ -286,6 +311,28 @@ export default function LandingPage() {
         </div>
       </section>
 
+      {/* Guest experience spotlight */}
+      <section className="spotlight">
+        <div className="spotlight-media">
+          <div className="spotlight-main">
+            <Image src="/images/guests-arrival-entrance.webp" alt="Guests being checked in at the entrance of an event" fill sizes="(max-width: 900px) 100vw, 650px" />
+          </div>
+          <div className="spotlight-inset">
+            <Image src="/images/phone-invitation.webp" alt="A digital invitation with a QR code on a phone" fill sizes="320px" style={{objectFit: "cover"}} />
+          </div>
+        </div>
+        <div>
+          <div className="section-label">Guest experience</div>
+          <h2 className="section-title">From invite to the door, <em>effortlessly</em></h2>
+          <p className="section-sub" style={{marginBottom: 0}}>Guests get a card they&apos;re proud to show, and your team gets a check-in that takes a second.</p>
+          <ul className="spotlight-list">
+            <li>Guests confirm with their phone number and download their admission card instantly.</li>
+            <li>Every card carries a unique QR code, with duplicate scans caught automatically.</li>
+            <li>Door staff scan from any phone. No printed lists, no queues.</li>
+          </ul>
+        </div>
+      </section>
+
       {/* Event Types */}
       <section className="event-types">
         <div className="event-types-inner">
@@ -320,13 +367,14 @@ export default function LandingPage() {
           <h2 className="section-title" style={{margin: "0 auto 0.75rem"}}>Up and running in <em>minutes</em></h2>
           <p className="section-sub" style={{margin: "0 auto 0"}}>No complicated setup. Just create, invite, and enjoy.</p>
         </div>
-        <div className="steps">
+        <div className="steps steps-has-img">
           {[
-            { n: "1", title: "Create your event", desc: "Fill in your event details, pick your colors, and publish your invitation page in under 3 minutes." },
-            { n: "2", title: "Invite your guests", desc: "Share your unique invite link via WhatsApp, email, or social media. Guests RSVP instantly." },
-            { n: "3", title: "Check in at the door", desc: "Every confirmed guest has a QR code. Scan it for instant check-in — no printed lists needed." },
+            { n: "1", img: "/images/planner-guest-list.webp", alt: "Organiser setting up an event on a tablet", title: "Create your event", desc: "Fill in your event details, pick your colors, and publish your invitation page in under 3 minutes." },
+            { n: "2", img: "/images/invitation-flatlay.webp", alt: "Printed invitation with flowers and ribbon", title: "Invite your guests", desc: "Share your unique invite link via WhatsApp, email, or social media. Guests RSVP instantly." },
+            { n: "3", img: "/images/qr-checkin.webp", alt: "Usher scanning a guest's QR code", title: "Check in at the door", desc: "Every confirmed guest has a QR code. Scan it for instant check-in — no printed lists needed." },
           ].map((s) => (
             <div key={s.n} className="step">
+              <div className="step-img"><Image src={s.img} alt={s.alt} fill sizes="(max-width: 900px) 100vw, 360px" /></div>
               <div className="step-num">{s.n}</div>
               <div className="step-title">{s.title}</div>
               <div className="step-desc">{s.desc}</div>
@@ -363,15 +411,20 @@ export default function LandingPage() {
       </section>
 
       {/* CTA */}
-      <section className="cta-section">
-        <h2 className="cta-title">Ready to host your<br /><em>next great event?</em></h2>
-        <p className="cta-sub">Join thousands of event organizers who trust Invitely to make their events unforgettable. Free to start, no credit card required.</p>
-        <div className="cta-actions">
-          <Link href="/sign-up" className="btn-primary">
-            Create your first event
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M8 3l5 5-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
-          </Link>
-          <Link href="/sign-in" className="btn-secondary">Sign in</Link>
+      <section className="cta-banner">
+        <div className="cta-banner-bg">
+          <Image src="/images/cta-celebration.webp" alt="" fill sizes="1100px" style={{objectPosition: "right center"}} />
+        </div>
+        <div className="cta-banner-inner">
+          <h2 className="cta-title">Ready to host your<br /><em>next great event?</em></h2>
+          <p className="cta-sub">Join thousands of event organizers who trust Invitely to make their events unforgettable. Free to start, no credit card required.</p>
+          <div className="cta-actions">
+            <Link href="/sign-up" className="btn-primary">
+              Create your first event
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M8 3l5 5-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
+            </Link>
+            <Link href="/sign-in" className="btn-secondary">Sign in</Link>
+          </div>
         </div>
       </section>
 
