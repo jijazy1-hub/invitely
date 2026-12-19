@@ -3,6 +3,7 @@
 // (stored in the plan_configs table). Reads never throw: if the table is missing
 // or the database is down, the defaults are used.
 import prisma from "@/lib/prisma";
+import { limitsEnforced } from "@/lib/plan";
 
 export type PlanKey = "FREE" | "BASIC" | "PREMIUM";
 export const PLAN_KEYS: PlanKey[] = ["FREE", "BASIC", "PREMIUM"];
@@ -108,6 +109,11 @@ export function effectivePlan(sub: SubLike, now: Date = new Date()): PlanKey {
 }
 
 export async function getUserPlan(userId: string): Promise<PlanDef> {
+  // Testing mode: unless ENFORCE_PLAN_LIMITS=true, everyone gets the top plan, so
+  // event/guest caps, analytics and premium card designs are all unlocked.
+  if (!limitsEnforced()) {
+    return { ...DEFAULT_PLANS.PREMIUM, maxEvents: null, maxGuests: null };
+  }
   const plans = await getPlans();
   const sub = await prisma.subscription.findUnique({ where: { userId } });
   return plans[effectivePlan(sub)];
