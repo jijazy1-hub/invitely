@@ -30,14 +30,14 @@ export default function PrivacyPage() {
       <ul>
         <li><b>Organisers:</b> name, email address and profile picture (through our sign-in provider), event details you enter, logos or cover images you upload, and billing records (plan, amount, payment reference). We never see or store your card details.</li>
         <li><b>Guests:</b> the name and phone number the organiser adds; the email you give when you RSVP; your RSVP answer, seat number, check-in code and check-in time.</li>
-        <li><b>Your photo:</b> if you add one, it is resized on your device and saved with your RSVP. It is used to draw your admission card and is shown at check-in (on your phone and on the door staff&apos;s scanner) so ushers can confirm it&apos;s you. The event organiser can also see it.</li>
+        <li><b>Your photo:</b> if you add one, it is resized on your device and saved with your RSVP. It is used to draw your event card and is shown at check-in (on your phone and on the door staff&apos;s scanner) so ushers can confirm it&apos;s you. The event organiser can also see it.</li>
         <li><b>Technical data:</b> IP address and basic request logs, used for security and to stop abuse (for example, limiting repeated attempts). Sign-in uses essential cookies; we do not use advertising cookies.</li>
       </ul>
 
       <h2>How we use it</h2>
       <ul>
-        <li>To run the service: create events, send invitation pages, record RSVPs, produce admission cards and check guests in.</li>
-        <li>To email guests their admission card and check-in code after they confirm.</li>
+        <li>To run the service: create events, send invitation pages, record RSVPs, produce event cards and check guests in.</li>
+        <li>To email guests their event card and check-in code after they confirm.</li>
         <li>To take payments and keep billing records, as required by law.</li>
         <li>To keep the service secure and to provide support when you contact us.</li>
       </ul>
@@ -80,7 +80,7 @@ export default function PrivacyPage() {
       <h2>Security</h2>
       <p>
         Data is encrypted in transit (HTTPS). Access to guest lists is limited to the organiser who owns the event. Check-in codes are
-        random and personal. Please don&apos;t share your code or admission card.
+        random and personal. Please don&apos;t share your code or event card.
       </p>
 
       <h2>Children</h2>

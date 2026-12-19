@@ -77,7 +77,7 @@ export async function POST(req: Request, { params }: Ctx) {
       message: willAttend
         ? emailSent
           ? `RSVP confirmed! We've emailed your card and check-in code to ${email}. You can also download it below.`
-          : "RSVP confirmed! Your admission card is ready to download."
+          : "RSVP confirmed! Your event card is ready to download."
         : "Sorry you can't make it! Thank you for letting us know.",
     });
   } catch (err) {

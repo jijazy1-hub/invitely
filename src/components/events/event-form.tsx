@@ -232,7 +232,7 @@ export function EventForm({
         <h2 className="font-semibold text-stone-900">Colours</h2>
         {hasCustomDesign && (
           <p className="rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800">
-            These colours are used on the invite page. This event uses a Card Designer design, so the admission card&apos;s colours are set in the Card Designer.
+            These colours are used on the invite page. This event uses a Card Designer design, so the event card&apos;s colours are set in the Card Designer.
           </p>
         )}
         <div className="grid gap-4 sm:grid-cols-3">

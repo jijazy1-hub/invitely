@@ -1,5 +1,5 @@
 // src/app/v/[code]/page.tsx
-// Opens when anyone scans the QR on an admission card with a phone camera.
+// Opens when anyone scans the QR on an event card with a phone camera.
 // Shows at a glance whether the person is invited: big photo, full name, seat,
 // and a coloured banner (green invited / amber already in / red not valid).
 // Door staff phones (staff link opened once), the organiser and admins also get

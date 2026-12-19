@@ -99,7 +99,7 @@ export function defaultDesign(eventType: string, colors?: { primary?: string; se
     header: defaultHeader(eventType),
     title: "",
     subtitle: "GUEST CHECK-IN CARD",
-    footer: "PERSONAL ADMISSION CARD · NOT TRANSFERABLE",
+    footer: "PERSONAL EVENT CARD · NOT TRANSFERABLE",
     background: null,
     backgroundFade: 72,
     backgroundWidth: 1080,

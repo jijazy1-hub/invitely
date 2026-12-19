@@ -3,7 +3,7 @@ import Image from "next/image";
 import { site, whatsappLink } from "@/lib/site";
 
 const FAQ = [
-  { q: "How do guests get their admission card?", a: "They open your invite link, confirm with the phone number you added, and download their card. If email is set up, the card and check-in code are also emailed to them." },
+  { q: "How do guests get their event card?", a: "They open your invite link, confirm with the phone number you added, and download their card. If email is set up, the card and check-in code are also emailed to them." },
   { q: "A guest lost their card. What should they do?", a: "Open the invite link again, enter the same phone number, then the email they used when confirming. They can download the card again." },
   { q: "How does check-in work at the venue?", a: "Print the check-in poster from your event page. Guests scan it and enter their code, or your door staff scan guests' cards with the staff scanner on any phone." },
   { q: "How do I upgrade or get a refund?", a: "Upgrade from Billing in your dashboard. For payment problems or refunds, contact us below with your payment reference." },
@@ -295,7 +295,7 @@ export default function LandingPage() {
         <p className="section-sub">From the invitation to the last check-in, we've built every tool you need to host flawlessly.</p>
         <div className="features-grid">
           {[
-            { icon: "✉️", bg: "#FFF0EC", title: "Beautiful Invitations", desc: "Stunning digital cards with your brand colors. Guests can view, RSVP, and download their admission card in seconds.", accent: false },
+            { icon: "✉️", bg: "#FFF0EC", title: "Beautiful Invitations", desc: "Stunning digital cards with your brand colors. Guests can view, RSVP, and download their event card in seconds.", accent: false },
             { icon: "👥", bg: "#F0F0FF", title: "Smart Guest Management", desc: "Import from CSV, Excel, or paste bulk text. Auto-deduplication, phone normalization, and detailed import reports.", accent: true },
             { icon: "📱", bg: "#ECFDF5", title: "QR Code Check-In", desc: "Every confirmed guest gets a unique QR code. Scan at the door for instant verification with duplicate prevention.", accent: false },
             { icon: "📊", bg: "#FFF8E1", title: "Live Analytics", desc: "Track RSVPs in real time. See daily trends, response rates, and check-in stats as they happen.", accent: false },
@@ -326,7 +326,7 @@ export default function LandingPage() {
           <h2 className="section-title">From invite to the door, <em>effortlessly</em></h2>
           <p className="section-sub" style={{marginBottom: 0}}>Guests get a card they&apos;re proud to show, and your team gets a check-in that takes a second.</p>
           <ul className="spotlight-list">
-            <li>Guests confirm with their phone number and download their admission card instantly.</li>
+            <li>Guests confirm with their phone number and download their event card instantly.</li>
             <li>Every card carries a unique QR code, with duplicate scans caught automatically.</li>
             <li>Door staff scan from any phone. No printed lists, no queues.</li>
           </ul>
@@ -391,7 +391,7 @@ export default function LandingPage() {
           <p className="section-sub" style={{margin: "0 auto"}}>Start free, upgrade when you need more. No hidden fees, ever.</p>
           <div className="pricing-grid" style={{marginTop: "3.5rem"}}>
             {[
-              { name: "Free", price: "₦0", period: "forever", popular: false, features: ["1 event", "Up to 50 guests", "QR check-in", "Admission cards by email", "Invite page"], btn: "Get started", btnClass: "" },
+              { name: "Free", price: "₦0", period: "forever", popular: false, features: ["1 event", "Up to 50 guests", "QR check-in", "Event cards by email", "Invite page"], btn: "Get started", btnClass: "" },
               { name: "Basic", price: "₦5,000", period: "per month", popular: true, features: ["Up to 5 events", "Up to 500 guests", "QR check-in", "Full analytics", "Premium card designer", "Priority support"], btn: "Start free trial", btnClass: "primary" },
               { name: "Premium", price: "₦15,000", period: "per month", popular: false, features: ["Unlimited events", "Unlimited guests", "Everything in Basic", "White-label", "API access", "Dedicated support"], btn: "Contact us", btnClass: "" },
             ].map((p) => (

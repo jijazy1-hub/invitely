@@ -1,5 +1,5 @@
 // src/lib/card-premium.tsx
-// Premium admission-card layouts made in the Card Designer:
+// Premium event-card layouts made in the Card Designer:
 //   elegant – faded background photo, floral corners, script title (like a printed wedding card)
 //   royal   – dark card, double gold border, art-deco corners, centred
 //   modern  – big photo banner, bold type, photo overlapping the banner

@@ -1,5 +1,5 @@
 // src/app/api/events/[eventId]/card-preview/route.tsx
-// Organiser-only previews of the admission card with a sample guest.
+// Organiser-only previews of the event card with a sample guest.
 //   GET  – the event's saved design
 //   POST – an unsaved design from the Card Designer ({ design })
 // Premium designs are watermarked "PREVIEW" for users without access.

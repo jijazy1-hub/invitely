@@ -447,7 +447,7 @@ export default function CardDesignerPage() {
                     <input className={inputCls} value={design.subtitle} maxLength={48} onChange={(e) => set({ subtitle: e.target.value })} placeholder="GUEST CHECK-IN CARD" />
                   </label>
                   <label className="block text-xs font-medium text-stone-600">Bottom line
-                    <input className={inputCls} value={design.footer} maxLength={70} onChange={(e) => set({ footer: e.target.value })} placeholder="PERSONAL ADMISSION CARD · NOT TRANSFERABLE" />
+                    <input className={inputCls} value={design.footer} maxLength={70} onChange={(e) => set({ footer: e.target.value })} placeholder="PERSONAL EVENT CARD · NOT TRANSFERABLE" />
                   </label>
                 </div>
                 <p className="mt-2 text-xs text-stone-400">Leave the main title empty to use the event name. Clear a line to hide it.</p>

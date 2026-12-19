@@ -150,7 +150,7 @@ export default function InvitePage() {
   };
 
   const downloadCard = async () => {
-    if (!guest?.rsvp?.uniqueCode) { setErrorMessage("No admission code found."); return; }
+    if (!guest?.rsvp?.uniqueCode) { setErrorMessage("No entry code found."); return; }
     if (download.phase === "preparing") return;
     setErrorMessage(null);
     setStatusMessage(null);
@@ -169,7 +169,7 @@ export default function InvitePage() {
       }
       const blob = await res.blob();
       const url = URL.createObjectURL(blob);
-      const fileName = `${guest.name.replace(/[^\w]+/g, "_")}-admission-card.png`;
+      const fileName = `${guest.name.replace(/[^\w]+/g, "_")}-event-card.png`;
       // Keep the file alive (the old code freed it straight away, so some phones saved nothing).
       setDownload({ phase: "ready", url, blob, fileName });
       setHasDownloaded(true);
@@ -318,7 +318,7 @@ export default function InvitePage() {
           {needsPhoto && (
             <div className="mt-8 rounded-2xl p-6 border" style={{ background: bg, borderColor: secondary + "40" }}>
               <h3 className="font-semibold mb-2" style={{ color: primary }}>Add Your Photo</h3>
-              <p className="text-sm text-stone-500 mb-4">A clear, recent photo of your face is required. It goes on your admission card and is shown to ushers when you check in.</p>
+              <p className="text-sm text-stone-500 mb-4">A clear, recent photo of your face is required. It goes on your event card and is shown to ushers when you check in.</p>
               {photoBusy ? (
                 <div className="flex items-center gap-2 text-sm text-stone-600"><Loader2 className="h-4 w-4 animate-spin" /> Preparing photo…</div>
               ) : (
@@ -330,7 +330,7 @@ export default function InvitePage() {
           {/* Photo optional for this event */}
           {guest && !image && !hasResponded && event && !event.requirePhoto && (
             <div className="mt-6 rounded-2xl p-5 border" style={{ background: bg, borderColor: secondary + "40" }}>
-              <p className="text-sm text-stone-600 mb-3">Add a photo to your admission card <span className="text-stone-400">(optional)</span></p>
+              <p className="text-sm text-stone-600 mb-3">Add a photo to your event card <span className="text-stone-400">(optional)</span></p>
               {photoBusy ? (
                 <div className="flex items-center gap-2 text-sm text-stone-600"><Loader2 className="h-4 w-4 animate-spin" /> Preparing photo…</div>
               ) : (
@@ -414,7 +414,7 @@ export default function InvitePage() {
                         ) : hasDownloaded ? (
                           <><Download className="h-5 w-5" /> Download card again</>
                         ) : (
-                          <><Download className="h-5 w-5" /> Download Admission Card</>
+                          <><Download className="h-5 w-5" /> Download Event Card</>
                         )}
                       </button>
                       {hasDownloaded && download.phase !== "preparing" && (

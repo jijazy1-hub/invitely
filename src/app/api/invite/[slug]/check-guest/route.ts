@@ -1,7 +1,7 @@
 // src/app/api/invite/[slug]/check-guest/route.ts
 // Step 1 of the RSVP page: is this phone number on the guest list?
 //
-// This deliberately does NOT return the admission code or seat. Knowing someone's
+// This deliberately does NOT return the entry code or seat. Knowing someone's
 // phone number must not be enough to get their card. Guests who have already
 // confirmed get their card back through /my-card, which also needs the email they
 // gave when they RSVP'd.

@@ -1,5 +1,5 @@
 // src/components/checkin/camera-scanner.tsx
-// Scans admission-card QR codes with the phone/tablet camera (works on any modern
+// Scans event-card QR codes with the phone/tablet camera (works on any modern
 // mobile browser over HTTPS). Calls onCode once per card, with a short cool-down
 // so the same card isn't scanned twice in a row.
 "use client";

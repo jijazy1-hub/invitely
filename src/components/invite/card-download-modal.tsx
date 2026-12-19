@@ -1,5 +1,5 @@
 // src/components/invite/card-download-modal.tsx
-// Pop-up shown while a guest's admission card is made and downloaded.
+// Pop-up shown while a guest's event card is made and downloaded.
 // Bottom sheet on phones, centred dialog on larger screens.
 "use client";
 
@@ -77,7 +77,7 @@ export function CardDownloadModal({
     if (state.phase !== "ready") return;
     try {
       const file = new File([state.blob], state.fileName, { type: "image/png" });
-      await navigator.share({ files: [file], title: "My admission card" });
+      await navigator.share({ files: [file], title: "My event card" });
     } catch {
       /* cancelled */
     }
@@ -130,7 +130,7 @@ export function CardDownloadModal({
               {ios ? "Press and hold the card below, then tap “Save to Photos”." : "It should be in your downloads. You can also save it again below."}
             </p>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={state.url} alt="Your admission card" className="mx-auto mt-4 max-h-[46vh] w-auto rounded-xl border border-stone-200 shadow-md" />
+            <img src={state.url} alt="Your event card" className="mx-auto mt-4 max-h-[46vh] w-auto rounded-xl border border-stone-200 shadow-md" />
             <div className="mt-5 grid gap-2 sm:grid-cols-2">
               <button
                 onClick={() => triggerDownload(state.url, state.fileName)}

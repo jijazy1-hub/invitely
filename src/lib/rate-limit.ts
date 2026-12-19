@@ -3,7 +3,7 @@
 //
 // It keeps counts in memory, so on Vercel each server instance counts on its own.
 // That is enough to stop a script hammering one endpoint thousands of times
-// (guessing phone numbers or admission codes), but it is not a hard global limit.
+// (guessing phone numbers or entry codes), but it is not a hard global limit.
 // For that, swap the Map for Upstash Redis / Vercel KV; the interface stays the same.
 import { NextResponse } from "next/server";
 

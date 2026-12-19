@@ -1,5 +1,5 @@
 // src/app/api/invite/[slug]/generate-card/route.tsx
-// Returns the guest's admission card as a PNG. The design lives in src/lib/card.tsx.
+// Returns the guest's event card as a PNG. The design lives in src/lib/card.tsx.
 import prisma from "@/lib/prisma";
 import { renderCard } from "@/lib/card";
 import { designForEvent } from "@/lib/event-design";
@@ -59,7 +59,7 @@ export async function POST(req: Request, { params }: Ctx) {
       headers: {
         "Content-Type": "image/png",
         "Cache-Control": "no-store",
-        "Content-Disposition": `attachment; filename="admission-card.png"`,
+        "Content-Disposition": `attachment; filename="event-card.png"`,
       },
     });
   } catch (err) {

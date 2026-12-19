@@ -78,6 +78,7 @@ model Event {
 
   guests         Guest[]
   checkins       Checkin[]
+  contacts       EventContact[]
 
   @@index([userId])
   @@index([slug])
@@ -201,4 +202,23 @@ model AppSetting {
   updatedAt DateTime @updatedAt
 
   @@map("app_settings")
+}
+
+
+/// Key people for the day (MC, caterer, photographer, planner...) shown on the shareable team page.
+model EventContact {
+  id        String   @id @default(cuid())
+  eventId   String
+  event     Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  name      String
+  role      String
+  phone     String
+  notes     String?
+  sortOrder Int      @default(0)
+
+  createdAt DateTime @default(now())
+
+  @@index([eventId])
+  @@map("event_contacts")
 }

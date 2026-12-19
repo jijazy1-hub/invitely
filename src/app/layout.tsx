@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     default: "Invitely — Event Invitation Platform",
     template: "%s | Invitely",
   },
-  description: "Create stunning digital invitations for weddings, birthdays, conferences, and more. Manage RSVPs, generate admission cards, and check in guests — all in one place.",
+  description: "Create stunning digital invitations for weddings, birthdays, conferences, and more. Manage RSVPs, generate event cards, and check in guests — all in one place.",
   openGraph: {
     title: "Invitely — Event Invitation Platform",
     description: "Digital invitations, RSVPs and QR check-in for weddings, birthdays, conferences and more.",

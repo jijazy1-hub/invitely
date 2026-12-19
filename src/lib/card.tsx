@@ -1,5 +1,5 @@
 // src/lib/card.tsx
-// Renders the admission card as a PNG (1080 × 1600, portrait ticket).
+// Renders the event card as a PNG (1080 × 1600, portrait ticket).
 // Used by: the guest's "Download card" button, the confirmation email attachment,
 // and the organiser's "Preview card" button. Colours come from the event, which
 // is what a template sets when it is applied.
@@ -161,7 +161,7 @@ export async function renderCard(d: CardData, opts: RenderOptions = {}): Promise
 
           {/* ── Footer ── */}
           <div style={{ display: "flex", justifyContent: "center", paddingBottom: 30, fontSize: 20, color: muted, letterSpacing: 3 }}>
-            PERSONAL ADMISSION CARD · NOT TRANSFERABLE
+            PERSONAL EVENT CARD · NOT TRANSFERABLE
           </div>
         </div>
       </div>

@@ -143,7 +143,7 @@ export default function ArrivePage() {
                 autoComplete="off"
                 className="mt-1 w-full rounded-2xl border border-stone-300 px-4 py-4 text-center font-mono text-xl tracking-widest text-stone-900 outline-none focus:ring-2"
               />
-              <span className="mt-1 block text-xs text-stone-500">It&apos;s on your admission card and in your confirmation email.</span>
+              <span className="mt-1 block text-xs text-stone-500">It&apos;s on your event card and in your confirmation email.</span>
             </label>
           ) : (
             <>

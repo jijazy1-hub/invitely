@@ -1,6 +1,6 @@
 // src/lib/confirmation-email.ts
 // The email a guest receives after confirming: their check-in code, seat, event
-// details, a link to check in on their phone, and the admission card attached.
+// details, a link to check in on their phone, and the event card attached.
 import prisma from "@/lib/prisma";
 import { renderCardPng } from "@/lib/card";
 import { sendEmail, escapeHtml } from "@/lib/email";
@@ -53,7 +53,7 @@ export async function sendConfirmationEmail(guestId: string, photo?: string | nu
   </td></tr>
   <tr><td style="padding:28px">
     <p style="margin:0 0 16px;font-size:16px">Hi ${e(guest.name)},</p>
-    <p style="margin:0 0 20px;font-size:15px;line-height:1.5">Thank you for confirming. Your admission card is attached. Show it (or this email) at the entrance.</p>
+    <p style="margin:0 0 20px;font-size:15px;line-height:1.5">Thank you for confirming. Your event card is attached. Show it (or this email) at the entrance.</p>
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:2px solid ${gold};border-radius:12px">
       <tr><td style="padding:18px;text-align:center">
         <div style="font-size:11px;letter-spacing:3px;color:#777;font-weight:bold">YOUR CHECK-IN CODE</div>
@@ -89,10 +89,10 @@ export async function sendConfirmationEmail(guestId: string, photo?: string | nu
 
   return sendEmail({
     to,
-    subject: `Your admission card for ${event.name} (${code})`,
+    subject: `Your event card for ${event.name} (${code})`,
     html,
     text,
     replyTo: event.organizerEmail,
-    attachments: card ? [{ filename: `${guest.name.replace(/[^\w]+/g, "_")}-admission-card.png`, content: card }] : [],
+    attachments: card ? [{ filename: `${guest.name.replace(/[^\w]+/g, "_")}-event-card.png`, content: card }] : [],
   });
 }

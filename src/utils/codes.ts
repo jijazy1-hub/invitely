@@ -1,5 +1,5 @@
 // src/utils/codes.ts
-// Admission codes and slug suffixes. Uses Node's crypto RNG (not Math.random),
+// Entry codes and slug suffixes. Uses Node's crypto RNG (not Math.random),
 // so codes cannot be predicted from earlier ones.
 import { randomInt } from "crypto";
 
@@ -7,7 +7,7 @@ import { randomInt } from "crypto";
 const CHARSET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 const SLUG_CHARSET = "abcdefghijklmnopqrstuvwxyz0123456789";
 
-/** Length of the random part of an admission code. 31^8 ≈ 850 billion combinations. */
+/** Length of the random part of an entry code. 31^8 ≈ 850 billion combinations. */
 export const CODE_LENGTH = 8;
 
 function randomString(charset: string, length: number): string {
@@ -17,7 +17,7 @@ function randomString(charset: string, length: number): string {
 }
 
 /**
- * Generates an admission code for a guest.
+ * Generates an entry code for a guest.
  * Format: PREFIX-XXXXXXXX (e.g. "INV-A3X7P2KQ").
  * Codes issued before this change are 6 characters and still work.
  */

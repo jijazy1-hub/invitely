@@ -28,7 +28,7 @@ async function withEventLock<T>(eventId: string, fn: (tx: Tx) => Promise<T>): Pr
   );
 }
 
-/** Next free seat and a fresh admission code. Must be called while holding the event lock. */
+/** Next free seat and a fresh entry code. Must be called while holding the event lock. */
 async function nextSeatAndCode(tx: Tx, eventId: string) {
   const max = await tx.rsvp.aggregate({
     where: { status: "CONFIRMED", guest: { eventId } },
@@ -43,7 +43,7 @@ async function nextSeatAndCode(tx: Tx, eventId: string) {
     const taken = await tx.rsvp.findUnique({ where: { uniqueCode }, select: { id: true } });
     if (!taken) return { seatNumber, uniqueCode };
   }
-  throw new Error("Could not generate a unique admission code");
+  throw new Error("Could not generate a unique entry code");
 }
 
 /**
