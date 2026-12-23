@@ -97,6 +97,8 @@ model Guest {
   invited     Boolean      @default(true)
   importedAt  DateTime     @default(now())
   importedVia String       @default("MANUAL")
+  /// People this invitation admits, including the guest (1 = just them, 3 = guest + 2).
+  partySize   Int          @default(1)
 
   rsvp        Rsvp?
   checkin     Checkin?
@@ -138,6 +140,8 @@ model Checkin {
   guest       Guest    @relation(fields: [guestId], references: [id], onDelete: Cascade)
 
   checkedInAt DateTime @default(now())
+  /// How many people from the guest's party have come in so far.
+  admitted    Int      @default(1)
   checkedInBy String?
   notes       String?
 

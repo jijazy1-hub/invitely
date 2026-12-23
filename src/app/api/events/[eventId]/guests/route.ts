@@ -73,13 +73,14 @@ export async function POST(req: Request, { params }: Ctx) {
     return NextResponse.json({ error: Object.values(fieldErrors)[0], fieldErrors }, { status: 400 });
   }
 
+  const partySize = Math.min(20, Math.max(1, Math.floor(Number(body.partySize) || 1)));
   const name = rawName;
   const phone = normalizePhone(rawPhone);
   const email = rawEmail || null;
 
   try {
     const guest = await prisma.guest.create({
-      data: { eventId: params.eventId, name, phone, email, importedVia: "MANUAL" },
+      data: { eventId: params.eventId, name, phone, email, partySize, importedVia: "MANUAL" },
     });
     return NextResponse.json({ guest }, { status: 201 });
   } catch (err: any) {

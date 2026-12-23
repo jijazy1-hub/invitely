@@ -37,6 +37,7 @@ export function GuestAddPanel({
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
+  const [partySize, setPartySize] = useState(1);
   const [adding, setAdding] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<{ name?: string; phone?: string; email?: string }>({});
   const [touched, setTouched] = useState<{ name?: boolean; phone?: boolean; email?: boolean }>({});
@@ -71,12 +72,12 @@ export function GuestAddPanel({
       const res = await fetch(`/api/events/${eventId}/guests`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, phone, email }),
+        body: JSON.stringify({ name, phone, email, partySize }),
       });
       const data = await res.json().catch(() => ({}));
       if (res.ok) {
         setManualSuccess(`${name.trim()} was added to the guest list.`);
-        setName(""); setPhone(""); setEmail("");
+        setName(""); setPhone(""); setEmail(""); setPartySize(1);
         setTouched({}); setFieldErrors({});
         onChanged?.();
       } else {
@@ -208,6 +209,19 @@ export function GuestAddPanel({
               );
             })}
           </div>
+          <label className="block max-w-xs">
+            <span className="text-xs font-medium text-stone-600">People on this card</span>
+            <select
+              value={partySize}
+              onChange={(e) => setPartySize(Number(e.target.value))}
+              className="mt-1 w-full rounded-lg border border-stone-200 bg-stone-50 px-3 py-2.5 text-sm text-stone-900 outline-none focus:border-[#0A2810]"
+            >
+              {Array.from({ length: 20 }, (_, i) => i + 1).map((n) => (
+                <option key={n} value={n}>{n === 1 ? "Just this guest" : `${n} people (guest + ${n - 1})`}</option>
+              ))}
+            </select>
+            <span className="mt-1 block text-xs text-stone-400">For couples and families: one card, the door admits up to this many.</span>
+          </label>
           <button
             type="submit"
             disabled={adding}

@@ -5,9 +5,10 @@ import { useState, useEffect, useCallback } from "react";
 import { useParams } from "next/navigation";
 import {
   Users, Upload, Plus, Search, CheckCircle, Clock,
-  XCircle, Download, ArrowLeft, FileText, Loader2, Trash2, UserPlus
+  XCircle, Download, ArrowLeft, FileText, Loader2, Trash2, UserPlus, Copy, MessageCircle
 } from "lucide-react";
 import Link from "next/link";
+import { CopyGuests } from "@/components/guests/copy-guests";
 import { GuestAddPanel } from "@/components/guests/guest-add-panel";
 
 type Guest = {
@@ -15,6 +16,7 @@ type Guest = {
   name: string;
   phone: string;
   email?: string;
+  partySize?: number;
   rsvp: { status: "PENDING" | "CONFIRMED" | "DECLINED"; seatNumber?: number } | null;
 };
 
@@ -74,6 +76,19 @@ export default function GuestsPage() {
     fetchGuests();
   };
 
+  const setParty = async (guestId: string, n: number) => {
+    const before = guests;
+    setGuests((gs) => gs.map((g) => (g.id === guestId ? { ...g, partySize: n } : g)));
+    const res = await fetch(`/api/events/${eventId}/guests/${guestId}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ partySize: n }),
+    });
+    if (!res.ok) { setGuests(before); alert("Could not change the party size."); }
+  };
+
+  const [showCopy, setShowCopy] = useState(false);
+
   return (
     <div className="space-y-6">
       {/* Header */}
@@ -85,6 +100,18 @@ export default function GuestsPage() {
           <h1 className="text-2xl font-bold text-stone-900">Guest List</h1>
           <p className="text-sm text-stone-500">{stats.total} guests total</p>
         </div>
+        <Link
+          href={`/events/${eventId}/remind`}
+          className="hidden sm:inline-flex items-center gap-2 rounded-lg border border-stone-200 bg-white px-4 py-2.5 text-sm font-semibold text-stone-800 hover:bg-stone-50"
+        >
+          <MessageCircle className="h-4 w-4" /> Remind
+        </Link>
+        <button
+          onClick={() => setShowCopy(true)}
+          className="hidden sm:inline-flex items-center gap-2 rounded-lg border border-stone-200 bg-white px-4 py-2.5 text-sm font-semibold text-stone-800 hover:bg-stone-50"
+        >
+          <Copy className="h-4 w-4" /> Copy from event
+        </button>
         <button
           onClick={() => setShowImport(!showImport)}
           className="inline-flex items-center gap-2 rounded-lg bg-[#0A2810] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0f3515] transition-colors"
@@ -93,6 +120,8 @@ export default function GuestsPage() {
           {showImport ? "Hide" : "Add / Import Guests"}
         </button>
       </div>
+
+      {showCopy && <CopyGuests eventId={eventId} onClose={() => setShowCopy(false)} onDone={() => { setShowCopy(false); fetchGuests(); }} />}
 
       {/* Stats */}
       <div className="grid grid-cols-4 gap-3">
@@ -144,7 +173,7 @@ export default function GuestsPage() {
       </div>
 
       {/* Guest list */}
-      <div className="rounded-xl border border-stone-200 bg-white overflow-hidden">
+      <div className="rounded-xl border border-stone-200 bg-white overflow-x-auto">
         {loading ? (
           <div className="py-16 text-center">
             <Loader2 className="h-6 w-6 animate-spin text-stone-400 mx-auto" />
@@ -161,6 +190,7 @@ export default function GuestsPage() {
                 <th className="text-left px-4 py-3 font-medium text-stone-600">Name</th>
                 <th className="text-left px-4 py-3 font-medium text-stone-600">Phone</th>
                 <th className="text-left px-4 py-3 font-medium text-stone-600">RSVP</th>
+                <th className="text-left px-4 py-3 font-medium text-stone-600">Party</th>
                 <th className="text-left px-4 py-3 font-medium text-stone-600">Seat</th>
                 <th className="px-4 py-3" />
               </tr>
@@ -172,6 +202,16 @@ export default function GuestsPage() {
                   <td className="px-4 py-3 font-mono text-stone-600">{g.phone}</td>
                   <td className="px-4 py-3">
                     <StatusBadge status={g.rsvp?.status} />
+                  </td>
+                  <td className="px-4 py-3">
+                    <select
+                      value={g.partySize ?? 1}
+                      onChange={(e) => setParty(g.id, Number(e.target.value))}
+                      className="rounded-md border border-stone-200 bg-white px-2 py-1 text-sm text-stone-800"
+                      aria-label={`People on ${g.name}'s card`}
+                    >
+                      {Array.from({ length: 20 }, (_, i) => i + 1).map((n) => <option key={n} value={n}>{n}</option>)}
+                    </select>
                   </td>
                   <td className="px-4 py-3 text-stone-600">{g.rsvp?.seatNumber ?? "—"}</td>
                   <td className="px-4 py-3 text-right">

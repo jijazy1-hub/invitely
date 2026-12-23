@@ -2,17 +2,13 @@
 
 // Registers the service worker that keeps the team page available offline.
 import { useEffect, useState } from "react";
+import { enableOffline } from "@/lib/offline";
 
 export function TeamOffline() {
   const [state, setState] = useState<"checking" | "ready" | "unsupported">("checking");
 
   useEffect(() => {
-    if (!("serviceWorker" in navigator)) { setState("unsupported"); return; }
-    navigator.serviceWorker
-      .register("/team-sw.js", { scope: "/team/" })
-      .then(() => navigator.serviceWorker.ready)
-      .then(() => setState("ready"))
-      .catch(() => setState("unsupported"));
+    enableOffline("/team/").then((ok) => setState(ok ? "ready" : "unsupported"));
   }, []);
 
   if (state === "unsupported") return null;

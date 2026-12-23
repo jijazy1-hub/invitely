@@ -223,3 +223,22 @@ INSERT INTO "templates" ("id","name","description","category","isPublic","config
   ('church-program','Church Program','Serene purple and white for church events','CHURCH',true,
    '{"primaryColor":"#4C1D95","secondaryColor":"#C4B5FD","accentColor":"#FAF5FF"}',CURRENT_TIMESTAMP)
 ON CONFLICT ("id") DO NOTHING;
+
+-- Party sizes (one card admits several people)
+ALTER TABLE "guests"   ADD COLUMN IF NOT EXISTS "partySize" INTEGER NOT NULL DEFAULT 1;
+ALTER TABLE "checkins" ADD COLUMN IF NOT EXISTS "admitted"  INTEGER NOT NULL DEFAULT 1;
+
+-- Event contacts (MC, vendors...) shown on the shareable team page
+CREATE TABLE IF NOT EXISTS "event_contacts" (
+  "id"        TEXT         NOT NULL,
+  "eventId"   TEXT         NOT NULL,
+  "name"      TEXT         NOT NULL,
+  "role"      TEXT         NOT NULL,
+  "phone"     TEXT         NOT NULL,
+  "notes"     TEXT,
+  "sortOrder" INTEGER      NOT NULL DEFAULT 0,
+  "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT "event_contacts_pkey" PRIMARY KEY ("id"),
+  CONSTRAINT "event_contacts_eventId_fkey" FOREIGN KEY ("eventId") REFERENCES "events"("id") ON DELETE CASCADE ON UPDATE CASCADE
+);
+CREATE INDEX IF NOT EXISTS "event_contacts_eventId_idx" ON "event_contacts"("eventId");

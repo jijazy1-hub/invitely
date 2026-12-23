@@ -135,6 +135,11 @@ export default async function EventPage({ params }: { params: { eventId: string 
             <span className="text-sm text-stone-700 flex-1">Day-of team: MC, vendors and key contacts on one shareable page</span>
             <Link href={`/events/${event.id}/team`} className="text-xs font-semibold text-[#0A2810] hover:underline">Manage</Link>
           </div>
+          <div className="flex items-center gap-3 rounded-lg bg-stone-50 border border-stone-200 px-4 py-3">
+            <Users className="h-4 w-4 text-stone-500 shrink-0" />
+            <span className="text-sm text-stone-700 flex-1">Remind guests who haven&apos;t replied, one tap each on your WhatsApp</span>
+            <Link href={`/events/${event.id}/remind`} className="text-xs font-semibold text-[#0A2810] hover:underline">Open</Link>
+          </div>
           <p className="text-xs text-stone-500">
             The check-in link above is for your door staff. Anyone who has it can check guests in, so only share it with people working the door.
             You can also open the scanner yourself while signed in.
